@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+bundle check || bundle install
+npm --prefix web ci
+ruby bin/rails db:prepare
+ruby bin/rails server -b 127.0.0.1 -p 3000 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+npm --prefix web run dev

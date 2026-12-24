@@ -1,0 +1,10 @@
+/.bundle/
+/vendor/bundle/
+/db/*.sqlite3*
+/tmp/
+/log/
+/web/node_modules/
+/web/dist/
+.env*
+.DS_Store
+/config/master.key
