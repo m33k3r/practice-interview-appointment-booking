@@ -78,3 +78,40 @@ button:disabled {
 a {
   color: var(--accent);
 }
+
+.console {
+  margin: 24px 0;
+  border-top: 1px solid #ccd3d2;
+  padding: 16px 0;
+}
+.console summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+.console form {
+  margin-top: 12px;
+}
+.console input {
+  flex: 1;
+  min-width: 140px;
+}
+.console textarea,
+.console pre {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+}
+.console textarea {
+  border: 1px solid #ccd3d2;
+  resize: vertical;
+}
+.console pre {
+  background: #192f34;
+  color: #f5f5f0;
+  overflow: auto;
+  max-height: 22rem;
+}
+.console pre:empty {
+  display: none;
+}
