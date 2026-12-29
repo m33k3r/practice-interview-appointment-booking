@@ -1,13 +1,13 @@
 development:
   adapter: sqlite3
-  database: db/development.sqlite3
+  database: db/assessment_development.sqlite3
   timeout: 5000
 test:
 <% if ENV["PRACTICE_POSTGRES"] == "1" %>
   adapter: postgresql
-  database: appointment_booking_practice_test
+  database: appointment_booking_assessment_test
   schema_dump: false
 <% else %>
   adapter: sqlite3
-  database: db/test.sqlite3
+  database: db/assessment_test.sqlite3
 <% end %>

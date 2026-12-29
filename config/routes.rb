@@ -1,8 +1,3 @@
 Rails.application.routes.draw do
-  scope :api do
-    resources :bookings, only: [:index] do
-      delete :cancel, on: :member
-    end
-    post "bookings", to: "bookings#create"
-  end
+  get "/api/health", to: "health#show"
 end

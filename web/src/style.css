@@ -115,3 +115,14 @@ a {
 .console pre:empty {
   display: none;
 }
+
+.source {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.preview:not(:empty) {
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  background: white;
+}

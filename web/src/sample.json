@@ -1,0 +1,5 @@
+[
+  {"id": 1, "room": "Oak", "day": "2027-05-10", "start_minute": 600},
+  {"id": 2, "room": "Ash", "day": "2027-05-10", "start_minute": 660},
+  {"id": 3, "room": "Oak", "day": "2027-05-11", "start_minute": 540}
+]
