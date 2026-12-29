@@ -1,12 +1,16 @@
 import { ApiConsole } from "./ApiConsole";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { request } from "./api";
+import sample from "./sample.json";
+import { loadRows, submit } from "./api";
 import * as domain from "./domain";
 import "./style.css";
 
 const endpoint = "/api/bookings";
+const live =
+  new URLSearchParams(window.location.search).get("source") === "rails";
 function App() {
+  const [preview, setPreview] = useState("");
   const [items, setItems] = useState<domain.Booking[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(true);
@@ -15,7 +19,7 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      setItems(await request(endpoint));
+      setItems(await loadRows(live, endpoint, sample));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -29,8 +33,10 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      await request(endpoint + "/" + id + "/cancel", "DELETE", data);
-      await refresh();
+      setPreview(
+        await submit(live, endpoint + "/" + id + "/cancel", "DELETE", data),
+      );
+      if (live) await refresh();
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -43,14 +49,17 @@ function App() {
     const [h, m] = String(data.get("time")).split(":").map(Number);
     setBusy(true);
     try {
-      await request(endpoint, "POST", {
-        room: data.get("room"),
-        day: data.get("day"),
-        start_minute: h * 60 + m,
-      });
-      await refresh();
+      setPreview(
+        await submit(live, endpoint, "POST", {
+          room: data.get("room"),
+          day: data.get("day"),
+          start_minute: h * 60 + m,
+        }),
+      );
+      if (live) await refresh();
     } catch (e) {
       setError((e as Error).message);
+    } finally {
       setBusy(false);
     }
   }
@@ -62,6 +71,16 @@ function App() {
         <p>
           Reserve a room for a 30-minute design consultation. All times are
           local.
+        </p>
+        <section className="source">
+          <strong>{live ? "Rails API" : "Sample data"}</strong>
+          <a href={live ? "?source=sample" : "?source=rails"}>
+            {live ? "View sample data" : "Use Rails API"}
+          </a>
+        </section>
+        {!live && <p>Actions preview requests without saving changes.</p>}
+        <p role="status" className="preview">
+          {preview}
         </p>
       </header>
       <form onSubmit={book}>
@@ -105,7 +124,7 @@ function App() {
           </button>
         </article>
       ))}
-      <ApiConsole endpoint={endpoint} />
+      {live && <ApiConsole endpoint={endpoint} />}
     </main>
   );
 }

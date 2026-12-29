@@ -9,6 +9,11 @@ the root. It installs dependencies, prepares local SQLite data and starts
 Rails on port 3000 and Vite on port 5173. Open http://127.0.0.1:5173
 once both servers are ready. Use Ctrl+C to stop. Run one app at a time.
 
+## Preview
+
+The default screen reads `web/src/sample.json`. Actions show the HTTP request
+without saving. Choose **Use Rails API** to load real data and open the console.
+
 ## Explore
 
 The prebuilt client in `web/` uses relative JSON requests under `/api/`.
